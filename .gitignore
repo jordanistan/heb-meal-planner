@@ -6,3 +6,12 @@ __pycache__/
 *.db
 node_modules/
 .next/
+
+# Private meal planner data, secrets, and exports
+.env.private
+private-data/
+*.db-wal
+*.db-shm
+food-log-*.html
+food-log-*.csv
+meal-plan-*.html

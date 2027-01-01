@@ -64,6 +64,14 @@ product* — favoring private labels like **Mi Tienda**, **Central Market**, and
 
 ---
 
+## Private meal history and MCP (optional)
+
+For a persistent, single-owner meal planner and food log shared by the web app
+and an MCP client, see [Private setup and MCP connection](docs/PRIVATE_MCP_SETUP.md).
+The private deployment uses an encrypted local database, the existing compiled
+planner interface, and a loopback-only web listener. The public Pages demo
+remains a demo: do not enter private health records in it.
+
 ## Quick start (Docker)
 
 The whole stack — API, web, and Postgres — comes up with one command.

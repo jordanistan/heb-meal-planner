@@ -1,0 +1,7 @@
+# Private single-user web + MCP server. Separate from the legacy API dependencies.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+cryptography>=44,<51
+mcp>=1.29,<2

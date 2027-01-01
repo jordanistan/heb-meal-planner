@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY requirements-private.txt .
+RUN pip install -r requirements-private.txt \
+ && groupadd --gid 10001 mealplanner \
+ && useradd --uid 10001 --gid 10001 --no-create-home mealplanner \
+ && mkdir -p /data && chown 10001:10001 /data && chmod 700 /data
+COPY app ./app
+COPY docs/app/index.html ./docs/app/index.html
+COPY docs/app/_next ./docs/app/_next
+USER 10001:10001
+ENV MEAL_DB_PATH=/data/meals.db MEAL_TIMEZONE=America/Chicago
+EXPOSE 8765
+CMD ["uvicorn", "app.private.web:app", "--host", "0.0.0.0", "--port", "8765", "--no-access-log"]

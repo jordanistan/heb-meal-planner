@@ -1,0 +1,29 @@
+# Private, single-owner deployment. Do not publish on a public IP.
+services:
+  meal-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.private
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      MEAL_DB_PATH: /data/meals.db
+      MEAL_DATA_KEY: ${MEAL_DATA_KEY:?Run scripts/init-private.sh first and use --env-file .env.private}
+      MEAL_TIMEZONE: ${MEAL_TIMEZONE:-America/Chicago}
+    volumes:
+      - private_meals:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+volumes:
+  private_meals:
