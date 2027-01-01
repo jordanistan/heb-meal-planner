@@ -37,6 +37,17 @@ INGREDIENT_COST: dict[str, float] = {
     "spinach": 3.5, "cauliflower": 3.5, "broccoli": 2.5, "zucchini": 1.2,
     "carrot": 2.0, "cabbage": 2.5, "tomatillo": 1.5, "ginger": 1.0,
     "green onion": 1.0, "basil": 2.5, "mushroom": 3.0,
+    "sweet potato": 3.0, "cauliflower rice": 3.0, "cherry tomatoes": 3.0, "romaine": 2.5, "celery": 1.5,
+    "kale": 3.0, "collard greens": 2.5, "asparagus": 3.5, "green beans": 2.5,
+    "eggplant": 1.5, "bok choy": 2.5, "parsley": 0.8, "banana": 1.5, "apple": 3.5,
+    "blueberries": 3.5, "strawberries": 3.5, "frozen berries": 4.5,
+    # Added proteins / dairy / pantry
+    "beef chuck": 15.0, "brisket": 20.0, "pork chops": 7.0, "pork tenderloin": 8.0,
+    "breakfast sausage": 4.0, "smoked sausage": 4.0, "chorizo": 3.0, "cod": 10.0,
+    "tilapia": 7.0, "catfish": 8.0, "crawfish tails": 13.0, "tofu": 2.5,
+    "milk": 3.0, "heavy cream": 3.5, "butter": 4.5, "hummus": 4.0,
+    "quinoa": 4.5, "arborio rice": 4.0, "brown rice": 2.5, "honey": 5.0,
+    "maple syrup": 6.0, "walnuts": 6.0, "granola": 4.0, "chicken broth": 2.5,
 }
 
 

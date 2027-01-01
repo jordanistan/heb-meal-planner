@@ -8,3 +8,10 @@ k8s/
 tests/
 *.md
 .git/
+.env.private
+private-data/
+*.db-wal
+*.db-shm
+food-log-*.html
+food-log-*.csv
+meal-plan-*.html

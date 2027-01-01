@@ -8,3 +8,6 @@ anthropic>=0.40
 httpx>=0.27
 # dev / test
 pytest>=8.0
+# Private shared-store/MCP integration
+cryptography>=44,<51
+mcp>=1.29,<2
